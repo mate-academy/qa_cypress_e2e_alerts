@@ -15,7 +15,7 @@ describe('Cypress application', () => {
     );
   });
 
-  it('should have the ability to assert scheduled allert', () => {
+  it('should have the ability to assert scheduled alert', () => {
     cy.window().then((win) => {
       cy.stub(win, 'alert').as('windowAlertDelayed');
     });
@@ -27,7 +27,7 @@ describe('Cypress application', () => {
     );
   });
 
-  it('should autimatically resolve alerts', () => {
+  it('should automatically resolve alerts', () => {
     cy.window().then((win) => {
       cy.stub(win, 'confirm').returns(true).as('windowConfirm');
     });

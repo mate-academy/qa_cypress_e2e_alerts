@@ -1,25 +1,49 @@
-describe('Cypress application', () => {
-  before(() => {
+describe('Alerts', () => {
+  const url = 'https://demoqa.com/alerts';
 
+  beforeEach(() => {
+    cy.visit(url);
   });
 
-  it('should have the ability to assert automatically resolved alerts', () => {
-
+  it('shows immediate alert text', () => {
+    cy.on('window:alert', (t) => {
+      expect(t).to.eq('You clicked a button');
+    });
+    cy.get('#alertButton').click();
   });
 
-  it('should have the ability to assert scheduled allert', () => {
-
+  it('shows delayed alert after 5 seconds', () => {
+    cy.clock();
+    cy.on('window:alert', (t) => {
+      expect(t).to.eq('This alert appeared after 5 seconds');
+    });
+    cy.get('#timerAlertButton').click();
+    cy.tick(5000);
   });
 
-  it('should autimatically resolve alerts', () => {
-
+  it('confirm: OK path', () => {
+    cy.on('window:confirm', (t) => {
+      expect(t).to.eq('Do you confirm action?');
+      return true;
+    });
+    cy.get('#confirmButton').click();
+    cy.get('#confirmResult').should('contain', 'You selected Ok');
   });
 
-  it('should have the ability to Cancel alerts', () => {
-
+  it('confirm: Cancel path', () => {
+    cy.on('window:confirm', (t) => {
+      expect(t).to.eq('Do you confirm action?');
+      return false;
+    });
+    cy.get('#confirmButton').click();
+    cy.get('#confirmResult').should('contain', 'You selected Cancel');
   });
 
-  it('should have the ability to enter text to alert', () => {
-
+  it('prompt: enters name and shows it on page', () => {
+    cy.window().then((win) => {
+      cy.stub(win, 'prompt').returns('Yurii');
+    });
+    cy.get('#promtButton').click();
+    cy.get('#promptResult').should('contain', 'Yurii');
   });
 });
